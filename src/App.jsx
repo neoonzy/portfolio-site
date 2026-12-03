@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { projects, visualProjects } from './data/projects.js'
+import { parseProjectHash, projectIndex, readerHash } from './lib/projectReader.js'
 import StudioPanel from './components/StudioPanel.jsx'
 import FieldNotes from './components/FieldNotes.jsx'
 import ResponsiveHero from './components/ResponsiveHero.jsx'
@@ -8,6 +9,7 @@ import FloatingProjectPreview from './components/FloatingProjectPreview.jsx'
 import LayoutGridOverlay from './components/LayoutGridOverlay.jsx'
 import MobileSectionIndicator from './components/MobileSectionIndicator.jsx'
 import ArchiveSection from './components/ArchiveSection.jsx'
+import ProjectReader from './components/ProjectReader.jsx'
 
 const content = {
   pt: {
@@ -49,6 +51,7 @@ const content = {
     projectsIntro: 'Interfaces, iniciativas independentes e experiências que misturam o técnico e o criativo.',
     projectVisit: 'ABRIR PROJETO ↗',
     source: 'CÓDIGO ↗',
+    reader: { read: 'LER PROJETO', close: 'FECHAR', kicker: 'LEITURA / PROJETO', about: 'SOBRE O PROJETO', role: 'ATUAÇÃO', prev: 'ANTERIOR', next: 'PRÓXIMO', nav: 'NAVEGAR ENTRE PROJETOS' },
     labelGallery: '05 / PORTFÓLIO VISUAL',
     galleryTitle: 'PORTFÓLIO\\nVISUAL.',
     galleryIntro: 'Seleção visual de projetos autorais e interfaces desenvolvidas. Explore os trabalhos e conheça suas aplicações.',
@@ -114,6 +117,7 @@ const content = {
     projectsIntro: 'Interfaces, independent initiatives and experiments combining technical and creative practice.',
     projectVisit: 'VIEW PROJECT ↗',
     source: 'SOURCE ↗',
+    reader: { read: 'READ PROJECT', close: 'CLOSE', kicker: 'READING / PROJECT', about: 'ABOUT THIS PROJECT', role: 'ROLE', prev: 'PREVIOUS', next: 'NEXT', nav: 'BROWSE PROJECTS' },
     labelGallery: '05 / VISUAL WORK',
     galleryTitle: 'SELECTED\\nVISUALS.',
     galleryIntro: 'A visual selection of independent projects and interfaces. Explore the work and its applications.',
@@ -167,7 +171,10 @@ export default function App() {
   const [gridEnabled, setGridEnabled] = useState(false)
   const [projectView, setProjectView] = useState('grid')
   const [preview, setPreview] = useState(null)
+  const [readerSlug, setReaderSlug] = useState(null)
+  const readerOpenerRef = useRef(null)
   const c = content[lang]
+  const readerIndex = readerSlug ? projectIndex(projects, readerSlug) : -1
 
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
@@ -182,9 +189,9 @@ export default function App() {
       const el = document.querySelector(selector)
       if (el) el.setAttribute('content', value)
     }
-    setMeta('meta[name="description"]', description)
-    setMeta('meta[property="og:description"]', description)
-    setMeta('meta[name="twitter:description"]', description)
+    setMeta('meta[name=\"description\"]', description)
+    setMeta('meta[property=\"og:description\"]', description)
+    setMeta('meta[name=\"twitter:description\"]', description)
     window.localStorage.setItem('luis-portfolio-language', lang)
   }, [lang])
 
@@ -200,6 +207,7 @@ export default function App() {
       const element = event.target
       if (element instanceof HTMLElement && (element.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(element.tagName))) return
       if (document.querySelector('dialog[open]')) return
+      if (document.querySelector('.reader-overlay')) return
       event.preventDefault()
       setGridEnabled(value => !value)
     }
@@ -212,6 +220,25 @@ export default function App() {
     window.addEventListener('scroll', close, { passive: true })
     return () => window.removeEventListener('scroll', close)
   }, [])
+
+  // Modo leitura: o hash #projeto/<slug> abre o leitor — link direto,
+  // botão voltar do navegador e navegação entre projetos passam por aqui.
+  useEffect(() => {
+    const syncFromHash = () => {
+      const slug = parseProjectHash(window.location.hash)
+      setReaderSlug(slug && projectIndex(projects, slug) !== -1 ? slug : null)
+    }
+    syncFromHash()
+    window.addEventListener('hashchange', syncFromHash)
+    return () => window.removeEventListener('hashchange', syncFromHash)
+  }, [])
+
+  useEffect(() => {
+    if (!readerSlug) return undefined
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = previous }
+  }, [readerSlug])
 
   const onPreviewEnter = (project, event) => {
     // Touch devices keep the page clean and retain normal project navigation.
@@ -230,6 +257,24 @@ export default function App() {
     })
   }
   const onPreviewLeave = () => setPreview(null)
+
+  const openReader = (slug, event) => {
+    if (event?.currentTarget) readerOpenerRef.current = event.currentTarget
+    setPreview(null)
+    window.history.pushState(null, '', readerHash(slug))
+    setReaderSlug(slug)
+  }
+  const closeReader = () => {
+    const opener = readerOpenerRef.current
+    readerOpenerRef.current = null
+    window.history.pushState(null, '', '#projects')
+    setReaderSlug(null)
+    if (opener && document.contains(opener)) opener.focus()
+  }
+  const navigateReader = (slug) => {
+    window.history.pushState(null, '', readerHash(slug))
+    setReaderSlug(slug)
+  }
 
   const copyEmail = async () => {
     try { await navigator.clipboard.writeText(email); setEmailCopied(true); setTimeout(() => setEmailCopied(false), 2200) }
@@ -329,6 +374,7 @@ export default function App() {
               <div className="tags">{project.tags.map(tag => <span className="tag" key={tag}>{tag}</span>)}</div>
               <details className="project-details"><summary>{lang === 'pt' ? 'SOBRE O PROJETO' : 'ABOUT THIS PROJECT'} <span>+</span></summary><p>{project.details?.[lang] || project.description[lang]}</p><dl><div><dt>{lang === 'pt' ? 'ATUAÇÃO' : 'ROLE'}</dt><dd>{project.role?.[lang] || 'Design / desenvolvimento'}</dd></div></dl></details>
               <div className="project-links">
+                <button type="button" className="project-read-button" data-reader-open={project.slug} onClick={event => openReader(project.slug, event)}>{c.reader.read}</button>
                 <a href={project.url} target="_blank" rel="noreferrer">{c.projectVisit}</a>
                 {project.repo && <a href={project.repo} target="_blank" rel="noreferrer">{c.source}</a>}
               </div>
@@ -402,6 +448,10 @@ export default function App() {
 
     <LayoutGridOverlay enabled={gridEnabled} />
     <FloatingProjectPreview preview={preview} lang={lang} />
+    {readerIndex !== -1 && <ProjectReader lang={lang} projects={projects} index={readerIndex}
+      labels={{ ...c.reader, visit: c.projectVisit, source: c.source }}
+      onClose={closeReader}
+      onNavigate={navigateReader} />}
 
     <footer className="footer">
       <div className="shell footer-inner">
