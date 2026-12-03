@@ -1,0 +1,5 @@
+# robots.txt — Portfólio de Luis Eduardo Lustosa Brito
+# Sem diretiva `Sitemap:` aqui: ela exige uma URL absoluta e o
+# repositório não registra um domínio de produção (ver index.html).
+User-agent: *
+Allow: /
