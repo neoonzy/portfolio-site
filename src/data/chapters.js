@@ -11,6 +11,7 @@ export const chapters = [
   { id: 'lab', pt: 'Experimentar o Typeee', en: 'Try Typeee', shortPt: 'TYPEEE', shortEn: 'TYPEEE' },
   { id: 'notes', pt: 'Caderno de processo', en: 'Process notebook', shortPt: 'PROCESSOS', shortEn: 'PROCESS' },
   { id: 'gallery', pt: 'Trabalhos visuais', en: 'Visual work', shortPt: 'DESIGN', shortEn: 'DESIGN' },
+  { id: 'archive', pt: 'Arquivo pessoal', en: 'Personal archive', shortPt: 'ARQUIVO', shortEn: 'ARCHIVE' },
   { id: 'skills', pt: 'Ferramentas', en: 'Toolbox', shortPt: 'FERRAMENTAS', shortEn: 'TOOLS' },
   { id: 'contact', pt: 'Contato', en: 'Contact', shortPt: 'CONTATO', shortEn: 'CONTACT' },
 ]
