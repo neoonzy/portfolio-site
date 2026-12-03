@@ -5,14 +5,81 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#efeee8" />
     <meta name="description" content="Portfólio de Luis Eduardo Lustosa Brito — design UI/UX, desenvolvimento front-end, fabricação digital, prototipagem 3D, tecnologia e cultura maker em Recife." />
+    <meta name="author" content="Luis Eduardo Lustosa Brito" />
+    <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Luis Eduardo Lustosa — Design + Tecnologia" />
     <meta property="og:description" content="Design, código e fabricação digital. Conheça os projetos e a trajetória de Luis Eduardo Lustosa." />
     <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Luis Eduardo Lustosa — Portfólio" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Luis Eduardo Lustosa — Design + Tecnologia" />
+    <meta name="twitter:description" content="Design, código e fabricação digital. Conheça os projetos e a trajetória de Luis Eduardo Lustosa." />
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!--
+      Dados estruturados (schema.org / JSON-LD): ajudam buscadores e
+      mecanismos de resposta por IA a identificar quem é o autor do site e
+      a relacionar seus perfis públicos verificados.
+      Os @id são fragmentos relativos (#person, #website, #webpage) e se
+      resolvem contra a URL que serve o site, seja qual for o deploy
+      (Vercel, Fly ou CIn/UFPE). Nenhuma URL canônica foi inventada aqui:
+      o repositório não registra um domínio de produção, por isso não há
+      `url` absoluto, `og:url`, `og:image` nem `sitemap.xml` — esses itens
+      dependem do domínio de produção e ficam como próximo passo.
+      Todos os links em `sameAs` já estavam no site (src/App.jsx).
+    -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "#person",
+          "name": "Luis Eduardo Lustosa Brito",
+          "alternateName": "neoonzy",
+          "description": "Designer, estudante de Sistemas de Informação na UFPE, em Recife. Design de interfaces, desenvolvimento front-end, prototipagem 3D e fabricação digital.",
+          "jobTitle": "Designer de interfaces e desenvolvedor front-end",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Recife",
+            "addressRegion": "PE",
+            "addressCountry": "BR"
+          },
+          "alumniOf": [
+            { "@type": "EducationalOrganization", "name": "Universidade Federal de Pernambuco" },
+            { "@type": "EducationalOrganization", "name": "Instituto Federal do Piauí" }
+          ],
+          "knowsAbout": ["UI/UX Design", "Figma", "React", "JavaScript", "HTML", "CSS", "Modelagem 3D", "Impressão 3D", "Fabricação digital", "Fotografia"],
+          "sameAs": [
+            "https://github.com/neoonzy",
+            "https://www.behance.net/lustosabr",
+            "https://www.instagram.com/neoonzy/",
+            "http://lattes.cnpq.br/2980803847545519"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "#website",
+          "name": "Luis Eduardo Lustosa — Portfólio",
+          "inLanguage": ["pt-BR", "en"],
+          "publisher": { "@id": "#person" }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "#webpage",
+          "name": "Luis Eduardo Lustosa — Design, Tecnologia & Fabricação Digital",
+          "description": "Portfólio de Luis Eduardo Lustosa Brito — design UI/UX, desenvolvimento front-end, fabricação digital, prototipagem 3D, tecnologia e cultura maker em Recife.",
+          "inLanguage": "pt-BR",
+          "isPartOf": { "@id": "#website" },
+          "about": { "@id": "#person" }
+        }
+      ]
+    }
+    </script>
     <title>Luis Eduardo Lustosa — Design, Tecnologia & Fabricação Digital</title>
   </head>
   <body>

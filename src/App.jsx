@@ -171,6 +171,19 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
     document.title = lang === 'pt' ? 'Luis Eduardo Lustosa — Design, Tecnologia & Fabricação Digital' : 'Luis Eduardo Lustosa — Design, Technology & Digital Fabrication'
+    // A descrição também acompanha o idioma, como o título já fazia:
+    // sem isso, buscadores e prévias de link sempre veriam o texto em
+    // português, mesmo quando o visitante escolheu inglês.
+    const description = lang === 'pt'
+      ? 'Portfólio de Luis Eduardo Lustosa Brito — design UI/UX, desenvolvimento front-end, fabricação digital, prototipagem 3D, tecnologia e cultura maker em Recife.'
+      : 'Portfolio of Luis Eduardo Lustosa Brito — UI/UX design, front-end development, digital fabrication, 3D prototyping, technology and maker culture in Recife.'
+    const setMeta = (selector, value) => {
+      const el = document.querySelector(selector)
+      if (el) el.setAttribute('content', value)
+    }
+    setMeta('meta[name="description"]', description)
+    setMeta('meta[property="og:description"]', description)
+    setMeta('meta[name="twitter:description"]', description)
     window.localStorage.setItem('luis-portfolio-language', lang)
   }, [lang])
 
