@@ -7,10 +7,11 @@ import QuickNavigator from './components/QuickNavigator.jsx'
 import FloatingProjectPreview from './components/FloatingProjectPreview.jsx'
 import LayoutGridOverlay from './components/LayoutGridOverlay.jsx'
 import MobileSectionIndicator from './components/MobileSectionIndicator.jsx'
+import ArchiveSection from './components/ArchiveSection.jsx'
 
 const content = {
   pt: {
-    navigation: { about: 'Sobre', experience: 'Trajetória', projects: 'Projetos', notes: 'Processos', gallery: 'Design', skills: 'Ferramentas', contact: 'Contato' },
+    navigation: { about: 'Sobre', experience: 'Trajetória', projects: 'Projetos', notes: 'Processos', gallery: 'Design', archive: 'Arquivo', skills: 'Ferramentas', contact: 'Contato' },
     eyebrow: 'RECIFE, BRASIL  /  DESIGN + TECNOLOGIA',
     heroTop: 'OLÁ, EU SOU',
     heroName: 'LUIS EDUARDO',
@@ -33,7 +34,7 @@ const content = {
       ['2021 — 2023', 'Ensino médio e formação técnica em Informática', 'Instituto Federal do Piauí · IFPI'],
     ],
     labelExperience: '02 / EXPERIÊNCIA',
-    experienceTitle: 'CAMINHO\nPERCORRIDO.',
+    experienceTitle: 'CAMINHO\\nPERCORRIDO.',
     experienceIntro: 'Projetos, extensão e trabalho em diferentes frentes criativas e técnicas.',
     experience: [
       { date: '2026', title: 'Designer · Cincoders', place: 'Fábrica de Software · UFPE', desc: 'Design de interfaces, prototipação no Figma e colaboração em soluções digitais orientadas a impacto social.', tags: ['UI/UX', 'Figma', 'Front-end'] },
@@ -44,25 +45,25 @@ const content = {
       { date: '2021 — 2022', title: 'Monitor de robótica educacional', place: 'Projeto de Robótica como Auxílio Educacional · IFPI', desc: 'Apoio ao ensino de robótica e atividades práticas com estudantes.', tags: ['Robótica', 'Educação'] },
     ],
     labelProjects: '03 / SELEÇÃO',
-    projectsTitle: 'PROJETOS\nNA PRÁTICA.',
+    projectsTitle: 'PROJETOS\\nNA PRÁTICA.',
     projectsIntro: 'Interfaces, iniciativas independentes e experiências que misturam o técnico e o criativo.',
     projectVisit: 'ABRIR PROJETO ↗',
     source: 'CÓDIGO ↗',
     labelGallery: '05 / PORTFÓLIO VISUAL',
-    galleryTitle: 'PORTFÓLIO\nVISUAL.',
+    galleryTitle: 'PORTFÓLIO\\nVISUAL.',
     galleryIntro: 'Seleção visual de projetos autorais e interfaces desenvolvidas. Explore os trabalhos e conheça suas aplicações.',
     galleryCard: 'TRABALHO VISUAL',
     galleryMore: 'VER TODOS NO BEHANCE ↗',
     galleryFallback: 'Abrir no Behance ↗',
-    labelSkills: '06 / CAIXA DE FERRAMENTAS',
-    skillsTitle: 'O QUE EU\nUSO E FAÇO.',
+    labelSkills: '07 / CAIXA DE FERRAMENTAS',
+    skillsTitle: 'O QUE EU\\nUSO E FAÇO.',
     skills: [
       { title: 'INTERFACES & WEB', items: ['Figma', 'UI/UX Design', 'React', 'JavaScript', 'HTML / CSS', 'Styled Components', 'Material UI'] },
       { title: 'OFICINA & PROTÓTIPOS', items: ['Modelagem 3D', 'Fusion 360', 'SketchUp', 'Impressão 3D', 'Corte a laser', 'Arduino', 'Raspberry Pi'] },
       { title: 'CRIAÇÃO & COMUNICAÇÃO', items: ['Identidade visual', 'Fotografia', 'Produção de conteúdo', 'Diagramação', 'Comunicação de projetos'] },
     ],
-    labelContact: '07 / CONTATO',
-    contactTitle: 'TEM UMA IDEIA?\nBORA FAZER.',
+    labelContact: '08 / CONTATO',
+    contactTitle: 'TEM UMA IDEIA?\\nBORA FAZER.',
     contactText: 'Aberto a conversas, projetos e colaborações entre design, tecnologia, fabricação digital e iniciativas culturais.',
     emailAction: 'ME MANDA UM E-MAIL ↗',
     socialLabel: 'ME ENCONTRE POR AÍ',
@@ -75,7 +76,7 @@ const content = {
     sourceLabel: 'Projetos do portfólio CIn',
   },
   en: {
-    navigation: { about: 'About', experience: 'Journey', projects: 'Projects', notes: 'Process', gallery: 'Design', skills: 'Toolbox', contact: 'Contact' },
+    navigation: { about: 'About', experience: 'Journey', projects: 'Projects', notes: 'Process', gallery: 'Design', archive: 'Archive', skills: 'Toolbox', contact: 'Contact' },
     eyebrow: 'RECIFE, BRAZIL  /  DESIGN + TECHNOLOGY',
     heroTop: "HEY, I'M",
     heroName: 'LUIS EDUARDO',
@@ -98,7 +99,7 @@ const content = {
       ['2021 — 2023', 'High school and technical training in IT', 'Federal Institute of Piauí · IFPI'],
     ],
     labelExperience: '02 / EXPERIENCE',
-    experienceTitle: 'THE ROAD\nSO FAR.',
+    experienceTitle: 'THE ROAD\\nSO FAR.',
     experienceIntro: 'Creative and technical work across university outreach, teams and projects.',
     experience: [
       { date: '2026', title: 'Designer · Cincoders', place: 'Software Factory · UFPE', desc: 'Interface design, Figma prototyping and collaboration on digital products focused on social impact.', tags: ['UI/UX', 'Figma', 'Front-end'] },
@@ -109,25 +110,25 @@ const content = {
       { date: '2021 — 2022', title: 'Educational Robotics Monitor', place: 'Educational Robotics Project · IFPI', desc: 'Teaching support and practical robotics activities with students.', tags: ['Robotics', 'Education'] },
     ],
     labelProjects: '03 / SELECTED WORK',
-    projectsTitle: 'PROJECTS\nIN ACTION.',
+    projectsTitle: 'PROJECTS\\nIN ACTION.',
     projectsIntro: 'Interfaces, independent initiatives and experiments combining technical and creative practice.',
     projectVisit: 'VIEW PROJECT ↗',
     source: 'SOURCE ↗',
     labelGallery: '05 / VISUAL WORK',
-    galleryTitle: 'SELECTED\nVISUALS.',
+    galleryTitle: 'SELECTED\\nVISUALS.',
     galleryIntro: 'A visual selection of independent projects and interfaces. Explore the work and its applications.',
     galleryCard: 'VISUAL PROJECT',
     galleryMore: 'ALL WORK ON BEHANCE ↗',
     galleryFallback: 'Open on Behance ↗',
-    labelSkills: '06 / TOOLBOX',
-    skillsTitle: 'TOOLS &\nPRACTICE.',
+    labelSkills: '07 / TOOLBOX',
+    skillsTitle: 'TOOLS &\\nPRACTICE.',
     skills: [
       { title: 'INTERFACES & WEB', items: ['Figma', 'UI/UX Design', 'React', 'JavaScript', 'HTML / CSS', 'Styled Components', 'Material UI'] },
       { title: 'MAKING & PROTOTYPES', items: ['3D modeling', 'Fusion 360', 'SketchUp', '3D printing', 'Laser cutting', 'Arduino', 'Raspberry Pi'] },
       { title: 'DESIGN & COMMUNICATION', items: ['Brand identity', 'Photography', 'Content creation', 'Editorial layout', 'Project communications'] },
     ],
-    labelContact: '07 / CONTACT',
-    contactTitle: 'GOT AN IDEA?\nLET’S MAKE IT.',
+    labelContact: '08 / CONTACT',
+    contactTitle: 'GOT AN IDEA?\\nLET’S MAKE IT.',
     contactText: 'Open to projects and collaborations across design, technology, digital fabrication and culture.',
     emailAction: 'SEND ME AN EMAIL ↗',
     socialLabel: 'FIND ME ONLINE',
@@ -141,7 +142,7 @@ const content = {
   },
 }
 
-const ids = ['about', 'experience', 'projects', 'notes', 'gallery', 'skills', 'contact']
+const ids = ['about', 'experience', 'projects', 'notes', 'gallery', 'archive', 'skills', 'contact']
 const links = [
   { name: 'GITHUB', href: 'https://github.com/neoonzy' },
   { name: 'BEHANCE', href: 'https://www.behance.net/lustosabr' },
@@ -149,7 +150,7 @@ const links = [
   { name: 'LATTES', href: 'http://lattes.cnpq.br/2980803847545519' },
 ]
 const email = 'luiseduardolustosab@gmail.com'
-const br = (value) => value.split('\n').map((line, i) => <span key={i}>{line}<br /></span>)
+const br = (value) => value.split('\\n').map((line, i) => <span key={i}>{line}<br /></span>)
 
 function SectionHeading({ label, title, intro }) {
   return <div className="section-heading">
@@ -367,6 +368,8 @@ export default function App() {
           <a className="button button-dark gallery-all" href="https://www.behance.net/lustosabr" target="_blank" rel="noreferrer">{c.galleryMore}</a>
         </div>
       </section>
+
+      <ArchiveSection lang={lang} />
 
       <section className="section skills-section" id="skills">
         <div className="shell">
