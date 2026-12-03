@@ -1,0 +1,35 @@
+/*
+ * ARQUIVO PESSOAL — índice editorial com filtros por tipo e por ano.
+ * Segue o sistema do site: mesmas variáveis, mesma tipografia mono
+ * para rótulos, linhas finas e nenhum ornamento além do necessário.
+ */
+.archive-section { background: var(--paper); }
+.archive-filters { display: grid; gap: 22px; margin-bottom: 26px; padding-top: 26px; border-top: 1px solid var(--ink); }
+.archive-filter-group { display: grid; grid-template-columns: 185px 1fr; gap: 18px 36px; align-items: start; }
+.archive-filter-label { padding-top: 10px; font: 500 11px/1.5 var(--mono); letter-spacing: .025em; color: var(--muted); }
+.archive-filter-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.archive-filter-buttons button { padding: 8px 12px; background: transparent; border: 1px solid var(--ink); color: var(--ink); font: 500 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .025em; transition: background .2s, color .2s; }
+.archive-filter-buttons button:hover { background: var(--wash); }
+.archive-filter-buttons button.is-active { background: var(--ink); color: var(--surface); }
+.archive-count { margin: 0 0 26px; font: 500 11px/1.5 var(--mono); letter-spacing: .025em; color: var(--muted); }
+.archive-empty { padding: clamp(24px, 3vw, 40px); border: 1px solid var(--ink); background: var(--surface); }
+.archive-empty h3 { margin-bottom: 14px; font: 600 clamp(20px, 2.3vw, 26px)/1.18 var(--display); letter-spacing: -.04em; }
+.archive-empty p { max-width: 670px; margin-bottom: 14px; font-size: 16px; line-height: 1.65; color: var(--ink-soft); }
+.archive-empty p:last-child { margin-bottom: 0; }
+.archive-empty a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.archive-index { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 24px; }
+.archive-item { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--ink); background: var(--surface); }
+.archive-item-top { display: flex; justify-content: space-between; gap: 14px; padding: 15px 18px; border-bottom: 1px solid var(--ink); font: 500 11px/1.4 var(--mono); color: var(--muted); }
+.archive-item-top span:first-child { color: var(--ink); }
+.archive-item img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--ink); }
+.archive-item audio { width: calc(100% - 36px); margin: 18px 18px 0; }
+.archive-item h3 { padding: 20px 18px 0; font: 600 20px/1.2 var(--display); letter-spacing: -.04em; }
+.archive-item > p { padding: 12px 18px 20px; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+.archive-item-source { border-top: 1px solid var(--rule); font: 500 11px/1.5 var(--mono); color: var(--muted); }
+@media (max-width: 760px) {
+  .archive-filter-group { grid-template-columns: 1fr; gap: 10px; }
+  .archive-index { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .archive-filter-buttons button { transition: none; }
+}
