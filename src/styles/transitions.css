@@ -1,0 +1,28 @@
+/* Transições entre páginas com a View Transitions API, sem biblioteca.
+ * O site é uma SPA com hash: a animação de abrir/fechar o modo leitura é
+ * feita pelo withTransition em JS; este CSS cobre a navegação de documento
+ * (sair para um link externo) e o elemento compartilhado project-hero. */
+
+/* sites com várias páginas (HTML puro/MPA): ativa no Chrome/Edge/Safari recentes */
+@view-transition { navigation: auto; }
+
+::view-transition-old(root) {
+  animation: .45s cubic-bezier(.7,0,.2,1) both page-out;
+}
+::view-transition-new(root) {
+  animation: .6s cubic-bezier(.7,0,.2,1) both page-in;
+}
+@keyframes page-out { to   { opacity: 0; transform: translateY(-2%); } }
+@keyframes page-in  { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+/* elemento compartilhado: a imagem do card vira o hero do leitor */
+::view-transition-group(project-hero) {
+  animation-duration: .6s;
+  animation-timing-function: cubic-bezier(.7,0,.2,1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

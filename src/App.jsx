@@ -14,6 +14,8 @@ import { initSmoothScroll, scrollToTarget } from './lib/smoothScroll.js'
 import { initMicroInteractions } from './lib/microInteractions.js'
 import ScrollWords from './components/ScrollWords.jsx'
 import { initHeroIntro, initScrollEffects } from './lib/scrollEffects.js'
+import { initCursor } from './lib/cursor.js'
+import { withTransition } from './lib/transitions.js'
 
 const content = {
   pt: {
@@ -273,22 +275,30 @@ export default function App() {
   }
   const onPreviewLeave = () => setPreview(null)
 
-  const openReader = (slug, event) => {
+  // Abrir o leitor com transição: a imagem do card da galeria (sharedEl)
+  // vira o hero do leitor; no índice, sem imagem, é só a transição de raiz.
+  const openReader = (slug, event, sharedEl) => {
     if (event?.currentTarget) readerOpenerRef.current = event.currentTarget
     setPreview(null)
-    window.history.pushState(null, '', readerHash(slug))
-    setReaderSlug(slug)
+    withTransition(() => {
+      window.history.pushState(null, '', readerHash(slug))
+      setReaderSlug(slug)
+    }, sharedEl)
   }
   const closeReader = () => {
     const opener = readerOpenerRef.current
     readerOpenerRef.current = null
-    window.history.pushState(null, '', '#projects')
-    setReaderSlug(null)
+    withTransition(() => {
+      window.history.pushState(null, '', '#projects')
+      setReaderSlug(null)
+    })
     if (opener && document.contains(opener)) opener.focus()
   }
   const navigateReader = (slug) => {
-    window.history.pushState(null, '', readerHash(slug))
-    setReaderSlug(slug)
+    withTransition(() => {
+      window.history.pushState(null, '', readerHash(slug))
+      setReaderSlug(slug)
+    })
   }
 
   // Usados pela paleta de comandos (Ctrl/Cmd + K).
@@ -304,6 +314,9 @@ export default function App() {
   // Animações de scroll (GSAP): entrada do hero uma vez; o resto refaz ao trocar de idioma
   // e ao expandir a Trajetória, para as cartas empilhadas recalcularem.
   useEffect(() => initHeroIntro(), [])
+
+  // Cursor contextual (só mouse/trackpad): sem ele, o site é idêntico.
+  useEffect(() => initCursor(), [])
   useEffect(() => initScrollEffects(), [lang, showAllExperience])
 
   const copyEmail = async () => {
@@ -400,11 +413,11 @@ export default function App() {
               link externo do projeto; o botão abre o leitor. */}
           <ol className="project-index-list">{projects.map((project, i) => <li className="project-index-item" key={project.slug}>
             <span className="project-index-number" aria-hidden="true">0{i + 1}</span>
-            <h3><a className="project-preview-link" href={project.url} target="_blank" rel="noopener noreferrer"
+            <h3><a className="project-preview-link" href={project.url} target="_blank" rel="noopener noreferrer" data-cursor={c.projectVisit}
               onMouseEnter={event => onPreviewEnter(project, event)} onMouseLeave={onPreviewLeave}
               onFocus={event => onPreviewFocus(project, event)} onBlur={onPreviewLeave}>{project.title}</a></h3>
             <span className="project-index-category">{project.category[lang]}</span>
-            <button type="button" className="project-read-button" data-reader-open={project.slug} onClick={event => openReader(project.slug, event)}>{c.reader.read}</button>
+            <button type="button" className="project-read-button" data-reader-open={project.slug} data-cursor={c.reader.read} onClick={event => openReader(project.slug, event)}>{c.reader.read}</button>
           </li>)}</ol>
         </div>
       </section>
@@ -430,9 +443,9 @@ export default function App() {
             {visualProjects.map((item, i) => item.kind === 'behance' ? <article className="gallery-card" key={item.id}>
               <div className="gallery-heading"><span>{c.galleryCard} / {String(i + 1).padStart(2, '0')}</span><span aria-hidden="true">↗</span></div>
               <iframe title={'Behance ' + item.id} src={'https://www.behance.net/embed/project/' + item.id + '?ilo0=1'} loading="lazy" allowFullScreen allow="clipboard-write" referrerPolicy="strict-origin-when-cross-origin" />
-              <div className="gallery-footer"><span>BEHANCE · {item.id}</span><a href={'https://www.behance.net/gallery/' + item.id + '/'} target="_blank" rel="noopener noreferrer">{c.galleryFallback}</a></div>
-            </article> : <a className="gallery-card gallery-mapeia" key={item.slug} href={readerHash(item.slug)}
-              onClick={event => { event.preventDefault(); openReader(item.slug, event) }}
+              <div className="gallery-footer"><span>BEHANCE · {item.id}</span><a href={'https://www.behance.net/gallery/' + item.id + '/'} target="_blank" rel="noopener noreferrer" data-cursor={c.galleryFallback}>{c.galleryFallback}</a></div>
+            </article> : <a className="gallery-card gallery-mapeia" key={item.slug} href={readerHash(item.slug)} data-cursor={c.reader.read}
+              onClick={event => { event.preventDefault(); openReader(item.slug, event, event.currentTarget.querySelector('img')) }}
               aria-label={`${item.title} — ${c.reader.read}`}>
               <div className="gallery-heading"><span>{c.galleryCard} / {String(i + 1).padStart(2, '0')}</span><span aria-hidden="true">↗</span></div>
               <div className="gallery-preview"><img src={item.image} alt={item.alt[lang]} loading="lazy" /></div>

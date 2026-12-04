@@ -87,7 +87,7 @@ export default function ResponsiveHero({ lang, c, email, onPreviewEnter, onPrevi
                 <span className="print-minilabel">{selected.category[lang]}</span>
                 <h2>{selected.title}<span aria-hidden="true">.</span></h2>
                 <p>{selected.description[lang]}</p>
-                <a href={selected.url} target="_blank" rel="noopener noreferrer">
+                <a href={selected.url} target="_blank" rel="noopener noreferrer" data-cursor={pt ? 'VISITAR O PROJETO' : 'OPEN PROJECT'}>
                   {pt ? 'VISITAR O PROJETO' : 'OPEN PROJECT'} <span aria-hidden="true">↗</span>
                 </a>
               </div>

@@ -37,9 +37,9 @@ export default function ProjectReader({ lang, projects, index, labels, onClose, 
           </button>
         </div>
         {project.image ? (
-          <div className="reader-visual"><img src={project.image} alt={project.title} /></div>
+          <div className="reader-visual" style={{ viewTransitionName: 'project-hero' }}><img src={project.image} alt={project.title} /></div>
         ) : (
-          <div className="reader-visual reader-visual--type" aria-hidden="true"><span>{project.title}</span></div>
+          <div className="reader-visual reader-visual--type" style={{ viewTransitionName: 'project-hero' }} aria-hidden="true"><span>{project.title}</span></div>
         )}
         <div className="reader-body">
           <span className="reader-category">{project.category[lang]}</span>

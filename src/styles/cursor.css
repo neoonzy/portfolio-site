@@ -1,0 +1,46 @@
+/* Cursor contextual (só mouse/trackpad): o cursor nativo some e o ponto +
+ * anel do cursor.js assume. Em touch a classe has-cursor nunca é aplicada,
+ * então nada aqui tem efeito. */
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor, html.has-cursor a, html.has-cursor button,
+  html.has-cursor [data-cursor] { cursor: none; }
+  /* mantém o cursor nativo onde ele é necessário */
+  html.has-cursor input, html.has-cursor textarea, html.has-cursor select { cursor: auto; }
+}
+
+.cursor {
+  position: fixed; inset: 0 auto auto 0; z-index: 9999;
+  pointer-events: none; opacity: 0; color: #fff;
+  transition: opacity .25s;
+}
+.cursor.is-visible { opacity: 1; }
+
+.cursor__dot {
+  position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px;
+  border-radius: 50%; background: currentColor;
+}
+.cursor__ring {
+  position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px;
+  border-radius: 50%; border: 1px solid currentColor;
+  display: grid; place-items: center;
+  transition: width .3s, height .3s, margin .3s, background .3s, border-color .3s;
+  mix-blend-mode: difference; color: #fff;
+}
+.cursor__label {
+  font: 500 11px/1 system-ui, sans-serif; letter-spacing: .06em;
+  text-transform: uppercase; opacity: 0; transition: opacity .2s;
+  white-space: nowrap;
+}
+/* estado com rótulo: o anel cresce e mostra o texto */
+.cursor.has-label .cursor__ring {
+  width: 84px; height: 84px; margin: -42px 0 0 -42px;
+  background: #fff; color: #000;
+}
+.cursor.has-label .cursor__label { opacity: 1; }
+.cursor.is-down .cursor__ring { transform: scale(.85); }
+.cursor.has-label .cursor__dot { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor__ring { transition: none; }
+}
