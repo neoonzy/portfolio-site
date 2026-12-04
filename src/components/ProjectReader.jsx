@@ -9,6 +9,7 @@ export default function ProjectReader({ lang, projects, index, labels, onClose, 
   const project = projects[index]
   const slug = project?.slug
   const headingRef = useRef(null)
+  const shellRef = useRef(null)
   const prevIndex = neighbourIndex(index, projects.length, -1)
   const nextIndex = neighbourIndex(index, projects.length, 1)
 
@@ -16,9 +17,32 @@ export default function ProjectReader({ lang, projects, index, labels, onClose, 
     headingRef.current?.focus()
   }, [slug])
 
+  // Teclado dentro do leitor: Escape fecha; Tab / Shift+Tab circulam só
+  // entre os controles do diálogo, sem deixar o foco escapar para a página
+  // de trás (que continua lá, mas travada). Nada aqui depende de hover:
+  // tudo é alcançável por teclado e por toque.
   useEffect(() => {
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') {
+        onClose()
+        return
+      }
+      if (event.key !== 'Tab') return
+      const root = shellRef.current
+      if (!root) return
+      const focusable = Array.from(
+        root.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+      )
+      if (!focusable.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
@@ -29,7 +53,7 @@ export default function ProjectReader({ lang, projects, index, labels, onClose, 
   return (
     <div className="reader-overlay" role="dialog" aria-modal="true" aria-labelledby="reader-title"
       onClick={(event) => { if (event.target === event.currentTarget) onClose() }}>
-      <div className="reader-shell">
+      <div className="reader-shell" ref={shellRef}>
         <div className="reader-top">
           <span>{labels.kicker} / {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
           <button type="button" className="reader-close" onClick={onClose} aria-label={labels.close}>

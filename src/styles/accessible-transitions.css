@@ -1,0 +1,35 @@
+/*
+ * TRANSIÇÕES ACESSÍVEIS
+ *
+ * Só um fade curto (200 ms) na troca de estado do modo leitura. Nada de
+ * cortina, morph de imagem ou conteúdo deslizando de lugar: a transição é
+ * um realce, e quem não pode ou não quer movimento vê a troca instantânea
+ * de sempre.
+ *
+ * Cursor: o cursor nativo é mantido em todos os casos. Nenhuma regra aqui
+ * esconde ou substitui o cursor, e nenhuma informação vive só no cursor.
+ */
+
+::view-transition-old(root) { animation: accessible-fade-out 200ms ease-out both; }
+::view-transition-new(root) { animation: accessible-fade-in 200ms ease-out both; }
+
+@keyframes accessible-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes accessible-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Foco visível nos controles do modo leitura (reforça o :focus-visible
+   global). O título do leitor tem tabindex="-1" e foco programático, por
+   isso continua sem anel em project-reader.css — o anel é para controles. */
+.reader-close:focus-visible,
+.reader-nav button:focus-visible,
+.reader-links a:focus-visible,
+.project-read-button:focus-visible,
+.project-preview-link:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
