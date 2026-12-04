@@ -11,22 +11,20 @@ const STATUS = {
 
 const COPY = {
   pt: {
-    label: '/ FABRICAÇÃO / OBJETO 001',
     title: ['CAMADA POR', 'CAMADA.'],
     text: 'Um objeto impresso em 3D nasce de centenas de camadas finas, empilhadas com paciência. Meu trabalho com interfaces segue a mesma lógica: estrutura primeiro, detalhe depois, até a ideia ficar sólida.',
     hint: 'ROLE PARA IMPRIMIR ↓',
     alt: 'Vaso sendo impresso em 3D, camada por camada, enquanto você rola a página.',
     layer: 'CAMADA', height: 'ALTURA', state: 'ESTADO',
-    stage: 'OBJETO 001 / VASO', material: 'PLA / 0,4 MM',
+    stage: 'VASO', material: 'PLA / 0,4 MM',
   },
   en: {
-    label: '/ FABRICATION / OBJECT 001',
     title: ['LAYER BY', 'LAYER.'],
     text: 'A 3D-printed object is made of hundreds of thin layers stacked with patience. My interface work follows the same logic: structure first, detail after, until the idea becomes solid.',
     hint: 'SCROLL TO PRINT ↓',
     alt: 'A vase being 3D printed layer by layer as you scroll the page.',
     layer: 'LAYER', height: 'HEIGHT', state: 'STATE',
-    stage: 'OBJECT 001 / VASE', material: 'PLA / 0.4 MM',
+    stage: 'VASE', material: 'PLA / 0.4 MM',
   },
 }
 
@@ -192,7 +190,6 @@ export default function PrintedObject({ lang }) {
       <div className="print-layers-pin" ref={pinRef}>
         <div className="shell print-layers-grid">
           <div className="print-layers-copy">
-            <span className="eyebrow">{copy.label}</span>
             <h2 id="layers-title" className="print-layers-title">
               {copy.title.map(line => <span key={line}>{line}</span>)}
             </h2>
