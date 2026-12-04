@@ -487,7 +487,7 @@ export default function App() {
     </main>
 
     <LayoutGridOverlay enabled={gridEnabled} />
-    <FloatingProjectPreview preview={preview} lang={lang} />
+    <FloatingProjectPreview preview={preview} lang={lang} projects={projects} />
     {readerIndex !== -1 && <ProjectReader lang={lang} projects={projects} index={readerIndex}
       labels={{ ...c.reader, visit: c.projectVisit, source: c.source }}
       onClose={closeReader}

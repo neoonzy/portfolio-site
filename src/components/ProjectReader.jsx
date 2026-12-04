@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { neighbourIndex } from '../lib/projectReader.js'
+import BlueprintAnnotations from './BlueprintAnnotations.jsx'
 
 // Leitor de projeto em tela cheia, no formato de uma página editorial:
 // índice, categoria, título grande, descrição, sobre, atuação, tags,
@@ -61,9 +62,15 @@ export default function ProjectReader({ lang, projects, index, labels, onClose, 
           </button>
         </div>
         {project.image ? (
-          <div className="reader-visual"><img src={project.image} alt={project.title} /></div>
+          <div className="reader-visual">
+            <img src={project.image} alt={project.title} />
+            <BlueprintAnnotations project={project} lang={lang} index={index} total={projects.length} />
+          </div>
         ) : (
-          <div className="reader-visual reader-visual--type" aria-hidden="true"><span>{project.title}</span></div>
+          <div className="reader-visual reader-visual--type" aria-hidden="true">
+            <span>{project.title}</span>
+            <BlueprintAnnotations project={project} lang={lang} index={index} total={projects.length} />
+          </div>
         )}
         <div className="reader-body">
           <span className="reader-category">{project.category[lang]}</span>
