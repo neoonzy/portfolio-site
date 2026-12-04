@@ -14,7 +14,6 @@ import { initSmoothScroll, scrollToTarget } from './lib/smoothScroll.js'
 import { initMicroInteractions } from './lib/microInteractions.js'
 import ScrollWords from './components/ScrollWords.jsx'
 import { initHeroIntro, initScrollEffects } from './lib/scrollEffects.js'
-import { flipProjectView } from './lib/flipLayout.js'
 
 const content = {
   pt: {
@@ -41,8 +40,10 @@ const content = {
       ['2021 — 2023', 'Ensino médio e formação técnica em Informática', 'Instituto Federal do Piauí · IFPI'],
     ],
     labelExperience: '02 / EXPERIÊNCIA',
-    experienceTitle: 'CAMINHO\\nPERCORRIDO.',
+    experienceTitle: 'CAMINHO\nPERCORRIDO.',
     experienceIntro: 'Projetos, extensão e trabalho em diferentes frentes criativas e técnicas.',
+    experienceMore: 'VER TODOS OS REGISTROS',
+    experienceLess: 'MOSTRAR MENOS',
     experience: [
       { date: '2026', title: 'Designer · Cincoders', place: 'Fábrica de Software · UFPE', desc: 'Design de interfaces, prototipação no Figma e colaboração em soluções digitais orientadas a impacto social.', tags: ['UI/UX', 'Figma', 'Front-end'] },
       { date: 'ATUAÇÃO ATUAL', title: 'Coordenação & ASCOM', place: 'Feira Agroecológica da Várzea', desc: 'Comunicação, conteúdo visual e articulação de uma iniciativa comunitária ligada à agroecologia.', tags: ['Comunicação', 'Design', 'Agroecologia'] },
@@ -52,26 +53,26 @@ const content = {
       { date: '2021 — 2022', title: 'Monitor de robótica educacional', place: 'Projeto de Robótica como Auxílio Educacional · IFPI', desc: 'Apoio ao ensino de robótica e atividades práticas com estudantes.', tags: ['Robótica', 'Educação'] },
     ],
     labelProjects: '03 / SELEÇÃO',
-    projectsTitle: 'PROJETOS\\nNA PRÁTICA.',
+    projectsTitle: 'PROJETOS\nNA PRÁTICA.',
     projectsIntro: 'Interfaces, iniciativas independentes e experiências que misturam o técnico e o criativo.',
     projectVisit: 'ABRIR PROJETO ↗',
     source: 'CÓDIGO ↗',
     reader: { read: 'LER PROJETO', close: 'FECHAR', kicker: 'LEITURA / PROJETO', about: 'SOBRE O PROJETO', role: 'ATUAÇÃO', prev: 'ANTERIOR', next: 'PRÓXIMO', nav: 'NAVEGAR ENTRE PROJETOS' },
     labelGallery: '05 / PORTFÓLIO VISUAL',
-    galleryTitle: 'PORTFÓLIO\\nVISUAL.',
+    galleryTitle: 'PORTFÓLIO\nVISUAL.',
     galleryIntro: 'Seleção visual de projetos autorais e interfaces desenvolvidas. Explore os trabalhos e conheça suas aplicações.',
     galleryCard: 'TRABALHO VISUAL',
     galleryMore: 'VER TODOS NO BEHANCE ↗',
     galleryFallback: 'Abrir no Behance ↗',
     labelSkills: '07 / CAIXA DE FERRAMENTAS',
-    skillsTitle: 'O QUE EU\\nUSO E FAÇO.',
+    skillsTitle: 'O QUE EU\nUSO E FAÇO.',
     skills: [
       { title: 'INTERFACES & WEB', items: ['Figma', 'UI/UX Design', 'React', 'JavaScript', 'HTML / CSS', 'Styled Components', 'Material UI'] },
       { title: 'OFICINA & PROTÓTIPOS', items: ['Modelagem 3D', 'Fusion 360', 'SketchUp', 'Impressão 3D', 'Corte a laser', 'Arduino', 'Raspberry Pi'] },
       { title: 'CRIAÇÃO & COMUNICAÇÃO', items: ['Identidade visual', 'Fotografia', 'Produção de conteúdo', 'Diagramação', 'Comunicação de projetos'] },
     ],
     labelContact: '08 / CONTATO',
-    contactTitle: 'TEM UMA IDEIA?\\nBORA FAZER.',
+    contactTitle: 'TEM UMA IDEIA?\nBORA FAZER.',
     contactText: 'Aberto a conversas, projetos e colaborações entre design, tecnologia, fabricação digital e iniciativas culturais.',
     emailAction: 'ME MANDA UM E-MAIL ↗',
     socialLabel: 'ME ENCONTRE POR AÍ',
@@ -107,8 +108,10 @@ const content = {
       ['2021 — 2023', 'High school and technical training in IT', 'Federal Institute of Piauí · IFPI'],
     ],
     labelExperience: '02 / EXPERIENCE',
-    experienceTitle: 'THE ROAD\\nSO FAR.',
+    experienceTitle: 'THE ROAD\nSO FAR.',
     experienceIntro: 'Creative and technical work across university outreach, teams and projects.',
+    experienceMore: 'SHOW ALL ENTRIES',
+    experienceLess: 'SHOW LESS',
     experience: [
       { date: '2026', title: 'Designer · Cincoders', place: 'Software Factory · UFPE', desc: 'Interface design, Figma prototyping and collaboration on digital products focused on social impact.', tags: ['UI/UX', 'Figma', 'Front-end'] },
       { date: 'CURRENT ROLE', title: 'Coordination & Communications', place: 'Feira Agroecológica da Várzea', desc: 'Visual communication and community coordination for a local agroecology initiative.', tags: ['Communication', 'Design', 'Agroecology'] },
@@ -118,26 +121,26 @@ const content = {
       { date: '2021 — 2022', title: 'Educational Robotics Monitor', place: 'Educational Robotics Project · IFPI', desc: 'Teaching support and practical robotics activities with students.', tags: ['Robotics', 'Education'] },
     ],
     labelProjects: '03 / SELECTED WORK',
-    projectsTitle: 'PROJECTS\\nIN ACTION.',
+    projectsTitle: 'PROJECTS\nIN ACTION.',
     projectsIntro: 'Interfaces, independent initiatives and experiments combining technical and creative practice.',
     projectVisit: 'VIEW PROJECT ↗',
     source: 'SOURCE ↗',
     reader: { read: 'READ PROJECT', close: 'CLOSE', kicker: 'READING / PROJECT', about: 'ABOUT THIS PROJECT', role: 'ROLE', prev: 'PREVIOUS', next: 'NEXT', nav: 'BROWSE PROJECTS' },
     labelGallery: '05 / VISUAL WORK',
-    galleryTitle: 'SELECTED\\nVISUALS.',
+    galleryTitle: 'SELECTED\nVISUALS.',
     galleryIntro: 'A visual selection of independent projects and interfaces. Explore the work and its applications.',
     galleryCard: 'VISUAL PROJECT',
     galleryMore: 'ALL WORK ON BEHANCE ↗',
     galleryFallback: 'Open on Behance ↗',
     labelSkills: '07 / TOOLBOX',
-    skillsTitle: 'TOOLS &\\nPRACTICE.',
+    skillsTitle: 'TOOLS &\nPRACTICE.',
     skills: [
       { title: 'INTERFACES & WEB', items: ['Figma', 'UI/UX Design', 'React', 'JavaScript', 'HTML / CSS', 'Styled Components', 'Material UI'] },
       { title: 'MAKING & PROTOTYPES', items: ['3D modeling', 'Fusion 360', 'SketchUp', '3D printing', 'Laser cutting', 'Arduino', 'Raspberry Pi'] },
       { title: 'DESIGN & COMMUNICATION', items: ['Brand identity', 'Photography', 'Content creation', 'Editorial layout', 'Project communications'] },
     ],
     labelContact: '08 / CONTACT',
-    contactTitle: 'GOT AN IDEA?\\nLET’S MAKE IT.',
+    contactTitle: 'GOT AN IDEA?\nLET’S MAKE IT.',
     contactText: 'Open to projects and collaborations across design, technology, digital fabrication and culture.',
     emailAction: 'SEND ME AN EMAIL ↗',
     socialLabel: 'FIND ME ONLINE',
@@ -159,7 +162,7 @@ const links = [
   { name: 'LATTES', href: 'http://lattes.cnpq.br/2980803847545519' },
 ]
 const email = 'luiseduardolustosab@gmail.com'
-const br = (value) => value.split('\\n').map((line, i) => <span key={i}>{line}<br /></span>)
+const br = (value) => value.split('\n').map((line, i) => <span key={i}>{line}<br /></span>)
 
 function SectionHeading({ label, title, intro }) {
   return <div className="section-heading">
@@ -174,7 +177,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('')
   const [emailCopied, setEmailCopied] = useState(false)
   const [gridEnabled, setGridEnabled] = useState(false)
-  const [projectView, setProjectView] = useState('grid')
+  const [showAllExperience, setShowAllExperience] = useState(false)
   const [preview, setPreview] = useState(null)
   const [readerSlug, setReaderSlug] = useState(null)
   const readerOpenerRef = useRef(null)
@@ -201,9 +204,9 @@ export default function App() {
       const el = document.querySelector(selector)
       if (el) el.setAttribute('content', value)
     }
-    setMeta('meta[name=\"description\"]', description)
-    setMeta('meta[property=\"og:description\"]', description)
-    setMeta('meta[name=\"twitter:description\"]', description)
+    setMeta('meta[name="description"]', description)
+    setMeta('meta[property="og:description"]', description)
+    setMeta('meta[name="twitter:description"]', description)
     window.localStorage.setItem('luis-portfolio-language', lang)
   }, [lang])
 
@@ -298,15 +301,10 @@ export default function App() {
   }
   const openProjectFromPalette = slug => { readerOpenerRef.current = null; openReader(slug) }
 
-  // Animações de scroll (GSAP): entrada do hero uma vez; o resto refaz ao trocar de idioma.
+  // Animações de scroll (GSAP): entrada do hero uma vez; o resto refaz ao trocar de idioma
+  // e ao expandir a Trajetória, para as cartas empilhadas recalcularem.
   useEffect(() => initHeroIntro(), [])
-  useEffect(() => initScrollEffects(), [lang])
-
-  // Grade <-> índice de projetos com os cartões deslizando (Flip).
-  const changeProjectView = next => {
-    if (next === projectView) return
-    flipProjectView(() => setProjectView(next))
-  }
+  useEffect(() => initScrollEffects(), [lang, showAllExperience])
 
   const copyEmail = async () => {
     try { await navigator.clipboard.writeText(email); setEmailCopied(true); setTimeout(() => setEmailCopied(false), 2200) }
@@ -354,7 +352,6 @@ export default function App() {
             </div>
             <div className="about-copy">
               <p>{c.aboutText}</p>
-              <p>{c.aboutText2}</p>
               <div className="about-stamp">{c.aboutStamp}</div>
             </div>
           </div>
@@ -379,11 +376,15 @@ export default function App() {
       <section className="section experience-section" id="experience">
         <div className="shell">
           <SectionHeading label={c.labelExperience} title={c.experienceTitle} intro={c.experienceIntro} />
-          <div className="experience-grid">{c.experience.map((item, i) => <article className="experience-card" key={item.title}>
+          <div className="experience-grid">{(showAllExperience ? c.experience : c.experience.slice(0, 3)).map((item, i) => <article className="experience-card" key={item.title}>
             <div className="card-index"><span>0{i + 1}</span><span>{item.date}</span></div>
             <h3>{item.title}</h3><p className="experience-place">{item.place}</p><p className="experience-desc">{item.desc}</p>
             <div className="tags">{item.tags.map(tag => <span className="tag" key={tag}>{tag}</span>)}</div>
           </article>)}</div>
+          <button type="button" className="experience-more" aria-expanded={showAllExperience}
+            onClick={() => setShowAllExperience(value => !value)}>
+            {showAllExperience ? c.experienceLess : `${c.experienceMore} (${c.experience.length})`}
+          </button>
         </div>
       </section>
 
@@ -391,31 +392,20 @@ export default function App() {
         <div className="shell">
           <SectionHeading label={c.labelProjects} title={c.projectsTitle} intro={c.projectsIntro} />
           <div className="project-view-tools">
-            <span>{lang === 'pt' ? 'EXIBIÇÃO / SELECIONE UM FORMATO' : 'DISPLAY / CHOOSE A FORMAT'}</span>
-            <div className="project-view-switch" role="group" aria-label={lang === 'pt' ? 'Formato de apresentação dos projetos' : 'Project presentation layout'}>
-              <button type="button" aria-pressed={projectView === 'grid'} className={projectView === 'grid' ? 'is-active' : ''}
-                onClick={() => changeProjectView('grid')}>{lang === 'pt' ? '▦ GRADE' : '▦ GRID'}</button>
-              <button type="button" aria-pressed={projectView === 'list'} className={projectView === 'list' ? 'is-active' : ''}
-                onClick={() => changeProjectView('list')}>{lang === 'pt' ? '≡ ÍNDICE' : '≡ INDEX'}</button>
-            </div>
+            <span>{lang === 'pt' ? 'ÍNDICE / TOQUE PARA LER O PROJETO' : 'INDEX / TAP TO READ THE PROJECT'}</span>
           </div>
-          <div className={'project-grid' + (projectView === 'list' ? ' is-list' : '')}>{projects.map((project, i) => <article className="project-card" key={project.slug}>
-            <div className="project-visual" aria-hidden="true"><div className="project-visual-top"><span>WORK / 0{i + 1}</span><span>↗</span></div>{project.image ? <img src={project.image} alt="" loading="lazy" /> : <div className="project-monogram">{project.title}</div>}<div className="visual-bottom">{project.category[lang]}</div></div>
-            <div className="project-body">
-              <div className="project-meta"><span>{project.category[lang]}</span><span>0{i + 1} / 0{projects.length}</span></div>
-              <h3><a className="project-preview-link" href={project.url} target="_blank" rel="noopener noreferrer"
-                onMouseEnter={event => onPreviewEnter(project, event)} onMouseLeave={onPreviewLeave}
-                onFocus={event => onPreviewFocus(project, event)} onBlur={onPreviewLeave}>{project.title}</a></h3>
-              <p>{project.description[lang]}</p>
-              <div className="tags">{project.tags.map(tag => <span className="tag" key={tag}>{tag}</span>)}</div>
-              <details className="project-details"><summary>{lang === 'pt' ? 'SOBRE O PROJETO' : 'ABOUT THIS PROJECT'} <span>+</span></summary><p>{project.details?.[lang] || project.description[lang]}</p><dl><div><dt>{lang === 'pt' ? 'ATUAÇÃO' : 'ROLE'}</dt><dd>{project.role?.[lang] || 'Design / desenvolvimento'}</dd></div></dl></details>
-              <div className="project-links">
-                <button type="button" className="project-read-button" data-reader-open={project.slug} onClick={event => openReader(project.slug, event)}>{c.reader.read}</button>
-                <a href={project.url} target="_blank" rel="noreferrer">{c.projectVisit}</a>
-                {project.repo && <a href={project.repo} target="_blank" rel="noreferrer">{c.source}</a>}
-              </div>
-            </div>
-          </article>)}</div>
+          {/* Índice compacto: um projeto, uma linha — título, categoria e leitura.
+              Imagem, descrição, tags e detalhes vivem só no modo leitura e, para
+              o Mapeia, na vitrine do Portfólio Visual. O título segue sendo o
+              link externo do projeto; o botão abre o leitor. */}
+          <ol className="project-index-list">{projects.map((project, i) => <li className="project-index-item" key={project.slug}>
+            <span className="project-index-number" aria-hidden="true">0{i + 1}</span>
+            <h3><a className="project-preview-link" href={project.url} target="_blank" rel="noopener noreferrer"
+              onMouseEnter={event => onPreviewEnter(project, event)} onMouseLeave={onPreviewLeave}
+              onFocus={event => onPreviewFocus(project, event)} onBlur={onPreviewLeave}>{project.title}</a></h3>
+            <span className="project-index-category">{project.category[lang]}</span>
+            <button type="button" className="project-read-button" data-reader-open={project.slug} onClick={event => openReader(project.slug, event)}>{c.reader.read}</button>
+          </li>)}</ol>
         </div>
       </section>
 
@@ -441,7 +431,9 @@ export default function App() {
               <div className="gallery-heading"><span>{c.galleryCard} / {String(i + 1).padStart(2, '0')}</span><span aria-hidden="true">↗</span></div>
               <iframe title={'Behance ' + item.id} src={'https://www.behance.net/embed/project/' + item.id + '?ilo0=1'} loading="lazy" allowFullScreen allow="clipboard-write" referrerPolicy="strict-origin-when-cross-origin" />
               <div className="gallery-footer"><span>BEHANCE · {item.id}</span><a href={'https://www.behance.net/gallery/' + item.id + '/'} target="_blank" rel="noopener noreferrer">{c.galleryFallback}</a></div>
-            </article> : <a className="gallery-card gallery-mapeia" key={item.slug} href={item.url} target="_blank" rel="noopener noreferrer">
+            </article> : <a className="gallery-card gallery-mapeia" key={item.slug} href={readerHash(item.slug)}
+              onClick={event => { event.preventDefault(); openReader(item.slug, event) }}
+              aria-label={`${item.title} — ${c.reader.read}`}>
               <div className="gallery-heading"><span>{c.galleryCard} / {String(i + 1).padStart(2, '0')}</span><span aria-hidden="true">↗</span></div>
               <div className="gallery-preview"><img src={item.image} alt={item.alt[lang]} loading="lazy" /></div>
               <div className="gallery-footer"><strong>{item.title}</strong><span>{item.type[lang]} ↗</span></div>

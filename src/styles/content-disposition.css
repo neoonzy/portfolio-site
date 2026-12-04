@@ -1,0 +1,85 @@
+/*
+ * Disposição do conteúdo: índice compacto de projetos, Trajetória com
+ * "ver mais" e galeria em pilha no celular. A seção de Ferramentas
+ * volta a ser os três painéis da main.
+ * O Portfólio Visual não muda de conteúdo — só ganha a pilha vertical
+ * e o nome do projeto sobre a imagem em telas pequenas.
+ */
+
+/* Índice compacto de projetos (seção 03): uma linha por projeto. */
+.project-index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.project-index-item {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: 1rem 1.5rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--ink);
+}
+.project-index-item h3 { margin: 0; font-size: clamp(1.25rem, 3vw, 1.75rem); }
+.project-index-number { font-size: 0.85rem; opacity: 0.65; }
+.project-index-category {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  text-align: right;
+}
+
+/* Trajetória: só o botão de expandir, o resto é o grid que já existia. */
+.experience-more {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.experience-more:hover,
+.experience-more:focus-visible { background: var(--ink); color: var(--paper, #fff); }
+
+/* Preview flutuante: só existe onde há hover fino. Em telas pequenas
+   (ou sem hover) ele some — no celular o toque abre o leitor direto. */
+@media (hover: none), (max-width: 900px) {
+  .floating-project-preview { display: none !important; }
+}
+
+/* Celular: galeria em pilha vertical, uma imagem por vez, com o nome
+   do projeto sobre a imagem no cartão do Mapeia. */
+@media (max-width: 900px) {
+  .gallery-grid { display: flex; flex-direction: column; }
+  .gallery-card { width: 100%; }
+  .gallery-mapeia { position: relative; }
+  .gallery-mapeia .gallery-preview img { width: 100%; height: auto; display: block; }
+  .gallery-mapeia .gallery-footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2.5rem 1rem 0.75rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+    color: #fff;
+  }
+  .project-index-item {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    grid-template-areas: "number title" "number category" "number read";
+    row-gap: 0.25rem;
+  }
+  .project-index-number { grid-area: number; }
+  .project-index-item h3 { grid-area: title; }
+  .project-index-category { grid-area: category; text-align: left; }
+  .project-index-item .project-read-button { grid-area: read; justify-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-index-item { transition: none; }
+}
