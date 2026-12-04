@@ -10,7 +10,6 @@ import LayoutGridOverlay from './components/LayoutGridOverlay.jsx'
 import MobileSectionIndicator from './components/MobileSectionIndicator.jsx'
 import ArchiveSection from './components/ArchiveSection.jsx'
 import ProjectReader from './components/ProjectReader.jsx'
-import PrintedObject from './components/PrintedObject.jsx'
 import { initSmoothScroll, scrollToTarget } from './lib/smoothScroll.js'
 import { initMicroInteractions } from './lib/microInteractions.js'
 
@@ -363,7 +362,6 @@ export default function App() {
         </div>
       </section>
 
-      <PrintedObject lang={lang} />
 
       <section className="section experience-section" id="experience">
         <div className="shell">
