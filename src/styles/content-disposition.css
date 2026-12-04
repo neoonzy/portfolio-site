@@ -1,6 +1,7 @@
 /*
  * Disposição do conteúdo: índice compacto de projetos, Trajetória com
- * "ver mais", Ferramentas em chips e galeria em pilha no celular.
+ * "ver mais" e galeria em pilha no celular. A seção de Ferramentas
+ * volta a ser os três painéis da main.
  * O Portfólio Visual não muda de conteúdo — só ganha a pilha vertical
  * e o nome do projeto sobre a imagem em telas pequenas.
  */
@@ -46,19 +47,6 @@
 .experience-more:hover,
 .experience-more:focus-visible { background: var(--ink); color: var(--paper, #fff); }
 
-/* Ferramentas: os mesmos itens, em chips, sem os três painéis grandes. */
-.skills-chips { display: flex; flex-direction: column; gap: 1rem; }
-.skills-chip-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; }
-.skills-chip-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
-.skills-chips .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.skills-chips .skill-tags span {
-  padding: 0.35rem 0.7rem;
-  border: 1px solid var(--ink);
-  border-radius: 999px;
-  font-size: 0.85rem;
-  white-space: nowrap;
-}
-
 /* Preview flutuante: só existe onde há hover fino. Em telas pequenas
    (ou sem hover) ele some — no celular o toque abre o leitor direto. */
 @media (hover: none), (max-width: 900px) {
@@ -93,6 +81,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-index-item,
-  .skills-chips .skill-tags span { transition: none; }
+  .project-index-item { transition: none; }
 }
