@@ -10,6 +10,8 @@ import LayoutGridOverlay from './components/LayoutGridOverlay.jsx'
 import MobileSectionIndicator from './components/MobileSectionIndicator.jsx'
 import ArchiveSection from './components/ArchiveSection.jsx'
 import ProjectReader from './components/ProjectReader.jsx'
+import { initSmoothScroll, scrollToTarget } from './lib/smoothScroll.js'
+import { initMicroInteractions } from './lib/microInteractions.js'
 
 const content = {
   pt: {
@@ -176,6 +178,13 @@ export default function App() {
   const c = content[lang]
   const readerIndex = readerSlug ? projectIndex(projects, readerSlug) : -1
 
+  // Scroll suave (Lenis + ScrollTrigger) e microinteractions (magnético, decode, wireframe).
+  useEffect(() => {
+    const stopScroll = initSmoothScroll()
+    const stopMicro = initMicroInteractions()
+    return () => { stopMicro(); stopScroll() }
+  }, [])
+
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
     document.title = lang === 'pt' ? 'Luis Eduardo Lustosa — Design, Tecnologia & Fabricação Digital' : 'Luis Eduardo Lustosa — Design, Technology & Digital Fabrication'
@@ -276,6 +285,16 @@ export default function App() {
     setReaderSlug(slug)
   }
 
+  // Usados pela paleta de comandos (Ctrl/Cmd + K).
+  const goToSection = id => {
+    if (readerSlug) { readerOpenerRef.current = null; setReaderSlug(null) }
+    window.requestAnimationFrame(() => {
+      scrollToTarget(id)
+      window.history.replaceState(null, '', '#' + id)
+    })
+  }
+  const openProjectFromPalette = slug => { readerOpenerRef.current = null; openReader(slug) }
+
   const copyEmail = async () => {
     try { await navigator.clipboard.writeText(email); setEmailCopied(true); setTimeout(() => setEmailCopied(false), 2200) }
     catch { window.location.href = 'mailto:' + email }
@@ -290,7 +309,10 @@ export default function App() {
           {ids.map(id => <a key={id} href={'#' + id} className={activeSection === id ? 'is-active' : ''}>{c.navigation[id]}</a>)}
         </nav>
         <div className="header-actions">
-          <QuickNavigator lang={lang} />
+          <QuickNavigator lang={lang} links={links} gridEnabled={gridEnabled}
+            onGoSection={goToSection} onOpenProject={openProjectFromPalette}
+            onToggleLang={() => setLang(value => (value === 'pt' ? 'en' : 'pt'))}
+            onToggleGrid={() => setGridEnabled(value => !value)} onCopyEmail={copyEmail} />
           <button type="button" className={'grid-toggle' + (gridEnabled ? ' is-on' : '')}
             aria-label={lang === 'pt' ? (gridEnabled ? 'Desligar grade de construção' : 'Ligar grade de construção') : (gridEnabled ? 'Hide layout grid' : 'Show layout grid')}
             aria-pressed={gridEnabled} title={lang === 'pt' ? 'Grade do layout · G' : 'Layout grid · G'}
@@ -339,6 +361,7 @@ export default function App() {
           <span className="interlude-footer">{lang === 'pt' ? 'PROJETAR · TESTAR · FAZER EXISTIR' : 'DESIGN · TEST · MAKE IT REAL'}</span>
         </div>
       </section>
+
 
       <section className="section experience-section" id="experience">
         <div className="shell">

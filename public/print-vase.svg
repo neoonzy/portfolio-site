@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <clipPath id="vase">
+      <path d="M130 60 C150 90 158 110 152 140 C145 190 82 230 86 320 C90 390 130 420 138 440 L262 440 C270 420 310 390 314 320 C318 230 255 190 248 140 C242 110 250 90 270 60 Z"/>
+    </clipPath>
+    <pattern id="layers" width="400" height="6" patternUnits="userSpaceOnUse">
+      <rect width="400" height="1" fill="#efeee8"/>
+    </pattern>
+  </defs>
+  <path d="M130 60 C150 90 158 110 152 140 C145 190 82 230 86 320 C90 390 130 420 138 440 L262 440 C270 420 310 390 314 320 C318 230 255 190 248 140 C242 110 250 90 270 60 Z" fill="#22231f"/>
+  <rect x="0" y="60" width="400" height="380" fill="url(#layers)" opacity=".22" clip-path="url(#vase)"/>
+  <ellipse cx="200" cy="60" rx="70" ry="9" fill="#efeee8" stroke="#22231f" stroke-width="2"/>
+  <line x1="40" y1="452" x2="360" y2="452" stroke="#22231f" stroke-width="2"/>
+</svg>
