@@ -14,7 +14,6 @@ import { initSmoothScroll, scrollToTarget } from './lib/smoothScroll.js'
 import { initMicroInteractions } from './lib/microInteractions.js'
 import ScrollWords from './components/ScrollWords.jsx'
 import { initHeroIntro, initScrollEffects } from './lib/scrollEffects.js'
-import { flipProjectView } from './lib/flipLayout.js'
 
 const content = {
   pt: {
@@ -43,6 +42,8 @@ const content = {
     labelExperience: '02 / EXPERIÊNCIA',
     experienceTitle: 'CAMINHO\\nPERCORRIDO.',
     experienceIntro: 'Projetos, extensão e trabalho em diferentes frentes criativas e técnicas.',
+    experienceMore: 'VER TODOS OS REGISTROS',
+    experienceLess: 'MOSTRAR MENOS',
     experience: [
       { date: '2026', title: 'Designer · Cincoders', place: 'Fábrica de Software · UFPE', desc: 'Design de interfaces, prototipação no Figma e colaboração em soluções digitais orientadas a impacto social.', tags: ['UI/UX', 'Figma', 'Front-end'] },
       { date: 'ATUAÇÃO ATUAL', title: 'Coordenação & ASCOM', place: 'Feira Agroecológica da Várzea', desc: 'Comunicação, conteúdo visual e articulação de uma iniciativa comunitária ligada à agroecologia.', tags: ['Comunicação', 'Design', 'Agroecologia'] },
@@ -109,6 +110,8 @@ const content = {
     labelExperience: '02 / EXPERIENCE',
     experienceTitle: 'THE ROAD\\nSO FAR.',
     experienceIntro: 'Creative and technical work across university outreach, teams and projects.',
+    experienceMore: 'SHOW ALL ENTRIES',
+    experienceLess: 'SHOW LESS',
     experience: [
       { date: '2026', title: 'Designer · Cincoders', place: 'Software Factory · UFPE', desc: 'Interface design, Figma prototyping and collaboration on digital products focused on social impact.', tags: ['UI/UX', 'Figma', 'Front-end'] },
       { date: 'CURRENT ROLE', title: 'Coordination & Communications', place: 'Feira Agroecológica da Várzea', desc: 'Visual communication and community coordination for a local agroecology initiative.', tags: ['Communication', 'Design', 'Agroecology'] },
@@ -174,7 +177,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('')
   const [emailCopied, setEmailCopied] = useState(false)
   const [gridEnabled, setGridEnabled] = useState(false)
-  const [projectView, setProjectView] = useState('grid')
+  const [showAllExperience, setShowAllExperience] = useState(false)
   const [preview, setPreview] = useState(null)
   const [readerSlug, setReaderSlug] = useState(null)
   const readerOpenerRef = useRef(null)
@@ -298,15 +301,10 @@ export default function App() {
   }
   const openProjectFromPalette = slug => { readerOpenerRef.current = null; openReader(slug) }
 
-  // Animações de scroll (GSAP): entrada do hero uma vez; o resto refaz ao trocar de idioma.
+  // Animações de scroll (GSAP): entrada do hero uma vez; o resto refaz ao trocar de idioma
+  // e ao expandir a Trajetória, para as cartas empilhadas recalcularem.
   useEffect(() => initHeroIntro(), [])
-  useEffect(() => initScrollEffects(), [lang])
-
-  // Grade <-> índice de projetos com os cartões deslizando (Flip).
-  const changeProjectView = next => {
-    if (next === projectView) return
-    flipProjectView(() => setProjectView(next))
-  }
+  useEffect(() => initScrollEffects(), [lang, showAllExperience])
 
   const copyEmail = async () => {
     try { await navigator.clipboard.writeText(email); setEmailCopied(true); setTimeout(() => setEmailCopied(false), 2200) }
@@ -354,7 +352,6 @@ export default function App() {
             </div>
             <div className="about-copy">
               <p>{c.aboutText}</p>
-              <p>{c.aboutText2}</p>
               <div className="about-stamp">{c.aboutStamp}</div>
             </div>
           </div>
@@ -379,11 +376,15 @@ export default function App() {
       <section className="section experience-section" id="experience">
         <div className="shell">
           <SectionHeading label={c.labelExperience} title={c.experienceTitle} intro={c.experienceIntro} />
-          <div className="experience-grid">{c.experience.map((item, i) => <article className="experience-card" key={item.title}>
+          <div className="experience-grid">{(showAllExperience ? c.experience : c.experience.slice(0, 3)).map((item, i) => <article className="experience-card" key={item.title}>
             <div className="card-index"><span>0{i + 1}</span><span>{item.date}</span></div>
             <h3>{item.title}</h3><p className="experience-place">{item.place}</p><p className="experience-desc">{item.desc}</p>
             <div className="tags">{item.tags.map(tag => <span className="tag" key={tag}>{tag}</span>)}</div>
           </article>)}</div>
+          <button type="button" className="experience-more" aria-expanded={showAllExperience}
+            onClick={() => setShowAllExperience(value => !value)}>
+            {showAllExperience ? c.experienceLess : `${c.experienceMore} (${c.experience.length})`}
+          </button>
         </div>
       </section>
 
@@ -391,31 +392,20 @@ export default function App() {
         <div className="shell">
           <SectionHeading label={c.labelProjects} title={c.projectsTitle} intro={c.projectsIntro} />
           <div className="project-view-tools">
-            <span>{lang === 'pt' ? 'EXIBIÇÃO / SELECIONE UM FORMATO' : 'DISPLAY / CHOOSE A FORMAT'}</span>
-            <div className="project-view-switch" role="group" aria-label={lang === 'pt' ? 'Formato de apresentação dos projetos' : 'Project presentation layout'}>
-              <button type="button" aria-pressed={projectView === 'grid'} className={projectView === 'grid' ? 'is-active' : ''}
-                onClick={() => changeProjectView('grid')}>{lang === 'pt' ? '▦ GRADE' : '▦ GRID'}</button>
-              <button type="button" aria-pressed={projectView === 'list'} className={projectView === 'list' ? 'is-active' : ''}
-                onClick={() => changeProjectView('list')}>{lang === 'pt' ? '≡ ÍNDICE' : '≡ INDEX'}</button>
-            </div>
+            <span>{lang === 'pt' ? 'ÍNDICE / TOQUE PARA LER O PROJETO' : 'INDEX / TAP TO READ THE PROJECT'}</span>
           </div>
-          <div className={'project-grid' + (projectView === 'list' ? ' is-list' : '')}>{projects.map((project, i) => <article className="project-card" key={project.slug}>
-            <div className="project-visual" aria-hidden="true"><div className="project-visual-top"><span>WORK / 0{i + 1}</span><span>↗</span></div>{project.image ? <img src={project.image} alt="" loading="lazy" /> : <div className="project-monogram">{project.title}</div>}<div className="visual-bottom">{project.category[lang]}</div></div>
-            <div className="project-body">
-              <div className="project-meta"><span>{project.category[lang]}</span><span>0{i + 1} / 0{projects.length}</span></div>
-              <h3><a className="project-preview-link" href={project.url} target="_blank" rel="noopener noreferrer"
-                onMouseEnter={event => onPreviewEnter(project, event)} onMouseLeave={onPreviewLeave}
-                onFocus={event => onPreviewFocus(project, event)} onBlur={onPreviewLeave}>{project.title}</a></h3>
-              <p>{project.description[lang]}</p>
-              <div className="tags">{project.tags.map(tag => <span className="tag" key={tag}>{tag}</span>)}</div>
-              <details className="project-details"><summary>{lang === 'pt' ? 'SOBRE O PROJETO' : 'ABOUT THIS PROJECT'} <span>+</span></summary><p>{project.details?.[lang] || project.description[lang]}</p><dl><div><dt>{lang === 'pt' ? 'ATUAÇÃO' : 'ROLE'}</dt><dd>{project.role?.[lang] || 'Design / desenvolvimento'}</dd></div></dl></details>
-              <div className="project-links">
-                <button type="button" className="project-read-button" data-reader-open={project.slug} onClick={event => openReader(project.slug, event)}>{c.reader.read}</button>
-                <a href={project.url} target="_blank" rel="noreferrer">{c.projectVisit}</a>
-                {project.repo && <a href={project.repo} target="_blank" rel="noreferrer">{c.source}</a>}
-              </div>
-            </div>
-          </article>)}</div>
+          {/* Índice compacto: um projeto, uma linha — título, categoria e leitura.
+              Imagem, descrição, tags e detalhes vivem só no modo leitura e, para
+              o Mapeia, na vitrine do Portfólio Visual. O título segue sendo o
+              link externo do projeto; o botão abre o leitor. */}
+          <ol className="project-index-list">{projects.map((project, i) => <li className="project-index-item" key={project.slug}>
+            <span className="project-index-number" aria-hidden="true">0{i + 1}</span>
+            <h3><a className="project-preview-link" href={project.url} target="_blank" rel="noopener noreferrer"
+              onMouseEnter={event => onPreviewEnter(project, event)} onMouseLeave={onPreviewLeave}
+              onFocus={event => onPreviewFocus(project, event)} onBlur={onPreviewLeave}>{project.title}</a></h3>
+            <span className="project-index-category">{project.category[lang]}</span>
+            <button type="button" className="project-read-button" data-reader-open={project.slug} onClick={event => openReader(project.slug, event)}>{c.reader.read}</button>
+          </li>)}</ol>
         </div>
       </section>
 
@@ -441,7 +431,9 @@ export default function App() {
               <div className="gallery-heading"><span>{c.galleryCard} / {String(i + 1).padStart(2, '0')}</span><span aria-hidden="true">↗</span></div>
               <iframe title={'Behance ' + item.id} src={'https://www.behance.net/embed/project/' + item.id + '?ilo0=1'} loading="lazy" allowFullScreen allow="clipboard-write" referrerPolicy="strict-origin-when-cross-origin" />
               <div className="gallery-footer"><span>BEHANCE · {item.id}</span><a href={'https://www.behance.net/gallery/' + item.id + '/'} target="_blank" rel="noopener noreferrer">{c.galleryFallback}</a></div>
-            </article> : <a className="gallery-card gallery-mapeia" key={item.slug} href={item.url} target="_blank" rel="noopener noreferrer">
+            </article> : <a className="gallery-card gallery-mapeia" key={item.slug} href={readerHash(item.slug)}
+              onClick={event => { event.preventDefault(); openReader(item.slug, event) }}
+              aria-label={`${item.title} — ${c.reader.read}`}>
               <div className="gallery-heading"><span>{c.galleryCard} / {String(i + 1).padStart(2, '0')}</span><span aria-hidden="true">↗</span></div>
               <div className="gallery-preview"><img src={item.image} alt={item.alt[lang]} loading="lazy" /></div>
               <div className="gallery-footer"><strong>{item.title}</strong><span>{item.type[lang]} ↗</span></div>
@@ -456,10 +448,11 @@ export default function App() {
       <section className="section skills-section" id="skills">
         <div className="shell">
           <SectionHeading label={c.labelSkills} title={c.skillsTitle} />
-          <div className="skills-grid">{c.skills.map((group, i) => <article className="skill-panel" key={group.title}>
-            <div className="skill-title"><span>0{i + 1} / 03</span><h3>{group.title}</h3></div>
+          {/* Ferramentas em chips compactos: os mesmos itens, sem os três painéis grandes. */}
+          <div className="skills-chips">{c.skills.map(group => <div className="skills-chip-group" key={group.title}>
+            <span className="skills-chip-label">{group.title}</span>
             <div className="skill-tags">{group.items.map(item => <span key={item}>{item}</span>)}</div>
-          </article>)}</div>
+          </div>)}</div>
         </div>
       </section>
 
