@@ -1,0 +1,92 @@
+/*
+ * ANOTAÇÕES BLUEPRINT / SEÇÃO 03 "PROJETOS NA PRÁTICA"
+ * Substitui o tratamento de hover anterior sobre o visual do projeto:
+ * a imagem mantém as cores — nenhum filtro preto e branco — e, por cima
+ * dela, aparecem linhas finas de cota, cantos de registro e etiquetas com
+ * dados reais do projeto (categoria, tags e posição no índice).
+ */
+
+.blueprint-annotations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #111;
+}
+.blueprint-annotations__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.blueprint-annotations__lines path,
+.blueprint-annotations__lines line {
+  stroke: currentColor;
+  stroke-width: 1;
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.blueprint-annotations__lines .is-dashed { stroke-dasharray: 3 3; }
+.blueprint-annotations__label,
+.blueprint-annotations__tags > span {
+  background: var(--paper, #f8f8f7);
+  border: 1px solid currentColor;
+  font: 600 9px/1.4 var(--mono);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.blueprint-annotations__label--top {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 110px);
+  padding: 3px 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.blueprint-annotations__label--scale {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 6px;
+}
+.blueprint-annotations__tags {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100% - 20px);
+}
+.blueprint-annotations__tags > span { padding: 3px 6px; }
+
+/* A imagem mantém as cores: nenhum filtro preto e branco. */
+.reader-visual img,
+.floating-preview-image img { filter: none; }
+
+/* No visual do leitor as anotações aparecem no hover e com foco dentro
+   do visual — nunca só no hover. */
+.reader-visual { position: relative; }
+.reader-visual .blueprint-annotations {
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.reader-visual:hover .blueprint-annotations,
+.reader-visual:focus-within .blueprint-annotations { opacity: 1; }
+
+/* No preview flutuante da seção 03 o visual só existe quando a linha do
+   índice já está em hover ou foco, então as anotações ficam visíveis. */
+.floating-preview-image { position: relative; }
+.floating-preview-image .blueprint-annotations { opacity: 1; }
+
+/* Sem hover (toque): as anotações ficam visíveis por padrão no leitor. */
+@media (hover: none) {
+  .reader-visual .blueprint-annotations { opacity: 1; }
+}
+
+/* Movimento reduzido: sem animação — as anotações aparecem de imediato. */
+@media (prefers-reduced-motion: reduce) {
+  .reader-visual .blueprint-annotations { opacity: 1; transition: none; }
+}

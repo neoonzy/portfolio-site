@@ -12,6 +12,8 @@ import ArchiveSection from './components/ArchiveSection.jsx'
 import ProjectReader from './components/ProjectReader.jsx'
 import { initSmoothScroll, scrollToTarget } from './lib/smoothScroll.js'
 import { initMicroInteractions } from './lib/microInteractions.js'
+import { flushSync } from 'react-dom'
+import { withAccessibleTransition } from './lib/accessibleTransitions.js'
 import ScrollWords from './components/ScrollWords.jsx'
 import { initHeroIntro, initScrollEffects } from './lib/scrollEffects.js'
 
@@ -273,22 +275,32 @@ export default function App() {
   }
   const onPreviewLeave = () => setPreview(null)
 
+  // Transição do leitor: só um fade curto (200 ms) quando o navegador tem
+  // a View Transitions API e o usuário não pediu movimento reduzido; sem
+  // isso, a troca é instantânea. O flushSync aplica a troca de estado
+  // dentro da transição, e o foco só volta ao botão que abriu quando a
+  // transição termina (ou na hora, quando não há transição).
   const openReader = (slug, event) => {
     if (event?.currentTarget) readerOpenerRef.current = event.currentTarget
     setPreview(null)
     window.history.pushState(null, '', readerHash(slug))
-    setReaderSlug(slug)
+    withAccessibleTransition(() => flushSync(() => setReaderSlug(slug)))
   }
   const closeReader = () => {
     const opener = readerOpenerRef.current
     readerOpenerRef.current = null
     window.history.pushState(null, '', '#projects')
-    setReaderSlug(null)
-    if (opener && document.contains(opener)) opener.focus()
+    const transition = withAccessibleTransition(() => flushSync(() => setReaderSlug(null)))
+    const returnFocus = () => { if (opener && document.contains(opener)) opener.focus() }
+    if (transition && transition.finished) {
+      transition.finished.catch(() => {}).finally(returnFocus)
+    } else {
+      returnFocus()
+    }
   }
   const navigateReader = (slug) => {
     window.history.pushState(null, '', readerHash(slug))
-    setReaderSlug(slug)
+    withAccessibleTransition(() => flushSync(() => setReaderSlug(slug)))
   }
 
   // Usados pela paleta de comandos (Ctrl/Cmd + K).
@@ -475,7 +487,7 @@ export default function App() {
     </main>
 
     <LayoutGridOverlay enabled={gridEnabled} />
-    <FloatingProjectPreview preview={preview} lang={lang} />
+    <FloatingProjectPreview preview={preview} lang={lang} projects={projects} />
     {readerIndex !== -1 && <ProjectReader lang={lang} projects={projects} index={readerIndex}
       labels={{ ...c.reader, visit: c.projectVisit, source: c.source }}
       onClose={closeReader}

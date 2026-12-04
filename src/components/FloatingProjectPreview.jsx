@@ -1,5 +1,6 @@
 import { createPortal } from 'react-dom'
 import { useEffect, useRef } from 'react'
+import BlueprintAnnotations from './BlueprintAnnotations.jsx'
 
 const clamp = (value, low, high) => Math.min(Math.max(value, low), high)
 
@@ -10,7 +11,7 @@ const clamp = (value, low, high) => Math.min(Math.max(value, low), high)
  * The card follows the pointer with a spring, tilts in the direction of
  * movement and gently straightens when it stops. Focus is kept stationary.
  */
-export default function FloatingProjectPreview({ preview, lang }) {
+export default function FloatingProjectPreview({ preview, lang, projects }) {
   const layerRef = useRef(null)
 
   useEffect(() => {
@@ -104,6 +105,7 @@ export default function FloatingProjectPreview({ preview, lang }) {
 
   if (!preview || typeof document === 'undefined') return null
   const project = preview.project
+  const projectIndex = (projects || []).findIndex((item) => item.slug === project.slug)
   return createPortal(
     <div className="floating-project-preview" ref={layerRef} aria-hidden="true">
       <div className="floating-preview-top">
@@ -113,6 +115,7 @@ export default function FloatingProjectPreview({ preview, lang }) {
         {project.image
           ? <img src={project.image} alt="" draggable="false" />
           : <strong>{project.symbol || project.title}</strong>}
+        <BlueprintAnnotations project={project} lang={lang} index={projectIndex} total={projects?.length} />
       </div>
       <div className="floating-preview-footer">
         <span>{project.category[lang]}</span><span>LEL / 2026</span>
