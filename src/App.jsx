@@ -12,6 +12,9 @@ import ArchiveSection from './components/ArchiveSection.jsx'
 import ProjectReader from './components/ProjectReader.jsx'
 import { initSmoothScroll, scrollToTarget } from './lib/smoothScroll.js'
 import { initMicroInteractions } from './lib/microInteractions.js'
+import ScrollWords from './components/ScrollWords.jsx'
+import { initHeroIntro, initScrollEffects } from './lib/scrollEffects.js'
+import { flipProjectView } from './lib/flipLayout.js'
 
 const content = {
   pt: {
@@ -295,6 +298,16 @@ export default function App() {
   }
   const openProjectFromPalette = slug => { readerOpenerRef.current = null; openReader(slug) }
 
+  // Animações de scroll (GSAP): entrada do hero uma vez; o resto refaz ao trocar de idioma.
+  useEffect(() => initHeroIntro(), [])
+  useEffect(() => initScrollEffects(), [lang])
+
+  // Grade <-> índice de projetos com os cartões deslizando (Flip).
+  const changeProjectView = next => {
+    if (next === projectView) return
+    flipProjectView(() => setProjectView(next))
+  }
+
   const copyEmail = async () => {
     try { await navigator.clipboard.writeText(email); setEmailCopied(true); setTimeout(() => setEmailCopied(false), 2200) }
     catch { window.location.href = 'mailto:' + email }
@@ -336,7 +349,7 @@ export default function App() {
           <div className="about-layout">
             <div className="about-highlight">
               <span className="about-index">{c.labelAbout}</span>
-              <p>{c.aboutLead}</p>
+              <ScrollWords as="p" text={c.aboutLead} />
               <span className="location-tag">↗ {c.based}</span>
             </div>
             <div className="about-copy">
@@ -381,9 +394,9 @@ export default function App() {
             <span>{lang === 'pt' ? 'EXIBIÇÃO / SELECIONE UM FORMATO' : 'DISPLAY / CHOOSE A FORMAT'}</span>
             <div className="project-view-switch" role="group" aria-label={lang === 'pt' ? 'Formato de apresentação dos projetos' : 'Project presentation layout'}>
               <button type="button" aria-pressed={projectView === 'grid'} className={projectView === 'grid' ? 'is-active' : ''}
-                onClick={() => setProjectView('grid')}>{lang === 'pt' ? '▦ GRADE' : '▦ GRID'}</button>
+                onClick={() => changeProjectView('grid')}>{lang === 'pt' ? '▦ GRADE' : '▦ GRID'}</button>
               <button type="button" aria-pressed={projectView === 'list'} className={projectView === 'list' ? 'is-active' : ''}
-                onClick={() => setProjectView('list')}>{lang === 'pt' ? '≡ ÍNDICE' : '≡ INDEX'}</button>
+                onClick={() => changeProjectView('list')}>{lang === 'pt' ? '≡ ÍNDICE' : '≡ INDEX'}</button>
             </div>
           </div>
           <div className={'project-grid' + (projectView === 'list' ? ' is-list' : '')}>{projects.map((project, i) => <article className="project-card" key={project.slug}>

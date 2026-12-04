@@ -14,6 +14,7 @@ import './styles/mobile-nav-minimal.css'
 import './styles/archive.css'
 import './styles/project-reader.css'
 import './styles/immersive.css'
+import './styles/scroll-effects.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode><App /></React.StrictMode>
