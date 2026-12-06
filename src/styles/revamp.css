@@ -1,0 +1,73 @@
+/* Repaginação interativa (branch feat/portfolio-repaginado-interativo).
+   Segue os tokens do global.css: --paper, --surface, --ink, --rule,
+   --accent, --display e --mono. Nada de cursor customizado aqui. */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--ink);
+  transform-origin: 0 50%;
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* Letreiro editorial entre o hero e o Sobre. A faixa é decorativa
+   (aria-hidden no componente); o movimento é CSS puro. */
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--rule);
+  background: var(--surface);
+  padding: 0.6rem 0;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  animation: marquee var(--marquee-duration, 24s) linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-separator {
+  color: var(--accent);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Índice de projetos: o deslize de hover vem do Motion (ProjectIndexRow);
+   aqui só o realce do link e do botão, que já existiam no layout. */
+.project-index-item .project-preview-link {
+  transition: text-decoration-color 160ms ease;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+}
+
+.project-index-item .project-preview-link:hover,
+.project-index-item .project-preview-link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+/* Movimento reduzido: o letreiro fica parado e a barra de progresso nem
+   é renderizada (ScrollProgress devolve null). Os reveals do Motion
+   também viram divs comuns nesse modo (ver Reveal.jsx). */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

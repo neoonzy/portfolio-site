@@ -16,6 +16,10 @@ import { flushSync } from 'react-dom'
 import { withAccessibleTransition } from './lib/accessibleTransitions.js'
 import ScrollWords from './components/ScrollWords.jsx'
 import { initHeroIntro, initScrollEffects } from './lib/scrollEffects.js'
+import ScrollProgress from './components/ScrollProgress.jsx'
+import Reveal from './components/Reveal.jsx'
+import Marquee from './components/Marquee.jsx'
+import ProjectIndexRow from './components/ProjectIndexRow.jsx'
 
 const content = {
   pt: {
@@ -325,6 +329,7 @@ export default function App() {
 
   return <>
     <a className="skip-link" href="#main">{lang === 'pt' ? 'Pular para o conteúdo' : 'Skip to content'}</a>
+    <ScrollProgress />
     <header className="header">
       <div className="shell header-inner">
         <a href="#top" className="wordmark" aria-label={lang === 'pt' ? 'Luis Eduardo Lustosa, início' : 'Luis Eduardo Lustosa, home'}>LUIS EDUARDO <span className="wordmark-caption">PORTFÓLIO / 2026</span></a>
@@ -353,9 +358,12 @@ export default function App() {
       <ResponsiveHero lang={lang} c={c} email={email}
         onPreviewEnter={onPreviewEnter} onPreviewFocus={onPreviewFocus} onPreviewLeave={onPreviewLeave} />
 
+      {/* Letreiro editorial: só repete textos que já existem no conteúdo. */}
+      <Marquee items={[c.aboutStamp, c.heroSticker, c.eyebrow]} />
+
       <section className="section about-section" id="about">
         <div className="shell">
-          <SectionHeading label={c.labelAbout} title={c.aboutTitle} />
+          <Reveal><SectionHeading label={c.labelAbout} title={c.aboutTitle} /></Reveal>
           <div className="about-layout">
             <div className="about-highlight">
               <span className="about-index">{c.labelAbout}</span>
@@ -387,7 +395,7 @@ export default function App() {
 
       <section className="section experience-section" id="experience">
         <div className="shell">
-          <SectionHeading label={c.labelExperience} title={c.experienceTitle} intro={c.experienceIntro} />
+          <Reveal><SectionHeading label={c.labelExperience} title={c.experienceTitle} intro={c.experienceIntro} /></Reveal>
           <div className="experience-grid">{(showAllExperience ? c.experience : c.experience.slice(0, 3)).map((item, i) => <article className="experience-card" key={item.title}>
             <div className="card-index"><span>0{i + 1}</span><span>{item.date}</span></div>
             <h3>{item.title}</h3><p className="experience-place">{item.place}</p><p className="experience-desc">{item.desc}</p>
@@ -402,7 +410,7 @@ export default function App() {
 
       <section className="section projects-section" id="projects">
         <div className="shell">
-          <SectionHeading label={c.labelProjects} title={c.projectsTitle} intro={c.projectsIntro} />
+          <Reveal><SectionHeading label={c.labelProjects} title={c.projectsTitle} intro={c.projectsIntro} /></Reveal>
           <div className="project-view-tools">
             <span>{lang === 'pt' ? 'ÍNDICE / TOQUE PARA LER O PROJETO' : 'INDEX / TAP TO READ THE PROJECT'}</span>
           </div>
@@ -410,14 +418,10 @@ export default function App() {
               Imagem, descrição, tags e detalhes vivem só no modo leitura e, para
               o Mapeia, na vitrine do Portfólio Visual. O título segue sendo o
               link externo do projeto; o botão abre o leitor. */}
-          <ol className="project-index-list">{projects.map((project, i) => <li className="project-index-item" key={project.slug}>
-            <span className="project-index-number" aria-hidden="true">0{i + 1}</span>
-            <h3><a className="project-preview-link" href={project.url} target="_blank" rel="noopener noreferrer"
-              onMouseEnter={event => onPreviewEnter(project, event)} onMouseLeave={onPreviewLeave}
-              onFocus={event => onPreviewFocus(project, event)} onBlur={onPreviewLeave}>{project.title}</a></h3>
-            <span className="project-index-category">{project.category[lang]}</span>
-            <button type="button" className="project-read-button" data-reader-open={project.slug} onClick={event => openReader(project.slug, event)}>{c.reader.read}</button>
-          </li>)}</ol>
+          <ol className="project-index-list">{projects.map((project, i) => <ProjectIndexRow key={project.slug} project={project} index={i} lang={lang}
+            readLabel={c.reader.read}
+            onPreviewEnter={onPreviewEnter} onPreviewFocus={onPreviewFocus} onPreviewLeave={onPreviewLeave}
+            onOpenReader={openReader} />)}</ol>
         </div>
       </section>
 
@@ -437,7 +441,7 @@ export default function App() {
 
       <section className="section gallery-section" id="gallery">
         <div className="shell">
-          <SectionHeading label={c.labelGallery} title={c.galleryTitle} intro={c.galleryIntro} />
+          <Reveal><SectionHeading label={c.labelGallery} title={c.galleryTitle} intro={c.galleryIntro} /></Reveal>
           <div className="gallery-grid">
             {visualProjects.map((item, i) => item.kind === 'behance' ? <article className="gallery-card" key={item.id}>
               <div className="gallery-heading"><span>{c.galleryCard} / {String(i + 1).padStart(2, '0')}</span><span aria-hidden="true">↗</span></div>
@@ -459,7 +463,7 @@ export default function App() {
 
       <section className="section skills-section" id="skills">
         <div className="shell">
-          <SectionHeading label={c.labelSkills} title={c.skillsTitle} />
+          <Reveal><SectionHeading label={c.labelSkills} title={c.skillsTitle} /></Reveal>
           <div className="skills-grid">{c.skills.map((group, i) => <article className="skill-panel" key={group.title}>
             <div className="skill-title"><span>0{i + 1} / 03</span><h3>{group.title}</h3></div>
             <div className="skill-tags">{group.items.map(item => <span key={item}>{item}</span>)}</div>
@@ -502,3 +506,4 @@ export default function App() {
     </footer>
   </>
 }
+
