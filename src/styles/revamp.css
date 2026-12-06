@@ -14,6 +14,15 @@
   pointer-events: none;
 }
 
+/* No mobile a barra do topo some: o indicador de seção mobile
+   (MobileSectionIndicator) já mostra o progresso por seção, então
+   as duas barras seriam redundantes. No desktop ela continua. */
+@media (max-width: 900px) {
+  .scroll-progress {
+    display: none;
+  }
+}
+
 /* Letreiro editorial entre o hero e o Sobre. A faixa é decorativa
    (aria-hidden no componente); o movimento é CSS puro. */
 .marquee {
