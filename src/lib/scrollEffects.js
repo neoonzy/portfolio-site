@@ -2,8 +2,6 @@ import { gsap, ScrollTrigger } from './gsapSetup.js'
 import { stackTop } from './scrollMath.js'
 
 const MOTION = '(prefers-reduced-motion: no-preference)'
-const WIDE = MOTION + ' and (min-width: 901px)'
-const NARROW = MOTION + ' and (max-width: 900px)'
 
 /**
  * Entrada do hero: blocos de texto sobem em sequência. O nome (KineticWordmark)
@@ -74,8 +72,12 @@ export function initScrollEffects() {
     })
   })
 
-  // Desktop: as cartas da Trajetória se empilham (position: sticky no CSS).
-  mm.add(WIDE, () => {
+  // Todas as larguras (desktop e celular): as cartas da Trajetória se
+  // empilham (position: sticky no CSS). O mesmo degrau de 16px vale no
+  // celular — o header menor (68px) continua abaixo da base de 96px — e
+  // a carta é larga o bastante para o texto não ser cortado. Sem
+  // prefers-reduced-motion o bloco nem é criado (ver MOTION).
+  mm.add(MOTION, () => {
     const grid = document.querySelector('.experience-grid')
     const cards = grid ? gsap.utils.toArray('.experience-card', grid) : []
     if (cards.length < 2) return undefined
@@ -99,20 +101,6 @@ export function initScrollEffects() {
       grid.classList.remove('is-stacked')
       cards.forEach(card => card.style.removeProperty('--stack-top'))
     }
-  })
-
-  // Celular: sem empilhar, cada carta apenas aparece ao entrar na tela.
-  mm.add(NARROW, () => {
-    gsap.utils.toArray('.experience-card').forEach(card => {
-      gsap.from(card, {
-        y: 32,
-        opacity: 0,
-        duration: 0.7,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: card, start: 'top 90%', once: true },
-      })
-    })
   })
 
   window.requestAnimationFrame(() => ScrollTrigger.refresh())

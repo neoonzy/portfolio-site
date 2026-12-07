@@ -18,7 +18,9 @@ import './styles/blueprint-annotations.css'
 import './styles/immersive.css'
 import './styles/scroll-effects.css'
 import './styles/content-disposition.css'
+import './styles/revamp.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode><App /></React.StrictMode>
 )
+

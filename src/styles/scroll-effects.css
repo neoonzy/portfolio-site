@@ -6,7 +6,10 @@
 /* Sobre: sem JS de animação, o texto fica inteiro e legível. */
 .scroll-word { display: inline; }
 
-/* Trajetória (desktop): cada carta gruda no topo e a próxima a cobre. */
+/* Trajetória (todas as larguras, desktop e celular): cada carta gruda no
+   topo e a próxima a cobre. O empilhamento é ligado no JS (scrollEffects.js)
+   só com prefers-reduced-motion: no-preference; sem ele, as cartas voltam
+   a ser uma lista simples. */
 .experience-grid.is-stacked { display: block; border-top: 0; padding-bottom: 12px; }
 .experience-grid.is-stacked .experience-card {
   position: sticky;
