@@ -359,7 +359,7 @@ export default function App() {
         onPreviewEnter={onPreviewEnter} onPreviewFocus={onPreviewFocus} onPreviewLeave={onPreviewLeave} />
 
       {/* Letreiro editorial: só repete textos que já existem no conteúdo. */}
-      <Marquee items={[c.aboutStamp, c.heroSticker, c.eyebrow]} />
+      <Marquee items={[c.aboutStamp, c.eyebrow]} />
 
       <section className="section about-section" id="about">
         <div className="shell">
